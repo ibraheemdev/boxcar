@@ -718,8 +718,8 @@ impl<const BUCKETS: usize> Index<BUCKETS> {
     ///
     /// # Safety
     ///
-    /// The given index must be at a positive offset from an index previously returned by
-    /// [`into_raw`](Self::into_raw).
+    /// The given index must be greater than or equal to an index previously returned by
+    /// [`into_raw`](Self::into_raw) (i.e. at a non-negative offset from it).
     pub const unsafe fn from_raw_checked_above(inner: usize) -> Option<Self> {
         if inner <= Self::ENTRIES_WITH_SKIPPED {
             // Safety: The lower bound is ensured by the caller, and we just checked the upper one.
